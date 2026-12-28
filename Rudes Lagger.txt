@@ -1,0 +1,140 @@
+-- deobf by prince https://discord.gg/TBBAUZu8cW
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+
+local function applyGradient(parent, rotationSpeed)
+    local speed = rotationSpeed or 0.72
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(220, 70, 70)),
+        ColorSequenceKeypoint.new(0.3, Color3.fromRGB(255, 140, 140)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 205, 205)),
+        ColorSequenceKeypoint.new(0.7, Color3.fromRGB(255, 140, 140)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(220, 70, 70))
+    })
+    gradient.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.25),
+        NumberSequenceKeypoint.new(0.3, 0),
+        NumberSequenceKeypoint.new(0.5, 0.08),
+        NumberSequenceKeypoint.new(0.7, 0),
+        NumberSequenceKeypoint.new(1, 0.25)
+    })
+    gradient.Parent = parent
+    task.spawn(function()
+        while gradient do
+            gradient.Rotation = (gradient.Rotation + speed) % 360
+            task.wait()
+        end
+    end)
+    return gradient
+end
+
+local function applyStroke(parent, rotationSpeed, thickness)
+    local speed = rotationSpeed or 6
+    local borderThickness = thickness or 2.5
+    local stroke = Instance.new("UIStroke")
+    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    stroke.Thickness = borderThickness
+    stroke.Color = Color3.new(1, 1, 1)
+    stroke.Parent = parent
+    
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(240, 60, 60)),
+        ColorSequenceKeypoint.new(0.15, Color3.fromRGB(210, 40, 40)),
+        ColorSequenceKeypoint.new(0.3, Color3.fromRGB(255, 90, 90)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 185, 185)),
+        ColorSequenceKeypoint.new(0.7, Color3.fromRGB(255, 90, 90)),
+        ColorSequenceKeypoint.new(0.85, Color3.fromRGB(210, 40, 40)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(240, 60, 60))
+    })
+    gradient.Parent = stroke
+    
+    task.spawn(function()
+        while stroke do
+            gradient.Rotation = (gradient.Rotation + speed) % 360
+            local pulse = (math.sin(tick() * 2.2) + 1) / 2
+            stroke.Thickness = pulse * 0.06 + borderThickness
+            task.wait()
+        end
+    end)
+    return stroke
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "RudesLagger"
+screenGui.Parent = CoreGui
+screenGui.ResetOnSpawn = false
+
+local mainFrame = Instance.new("Frame", screenGui)
+mainFrame.Size = UDim2.new(0, 226, 0, 171)
+mainFrame.Position = UDim2.new(0.5, -113, 0.5, -85)
+mainFrame.BackgroundColor3 = Color3.fromRGB(210, 40, 40)
+mainFrame.BackgroundTransparency = 0.8
+local corner = Instance.new("UICorner", mainFrame)
+corner.CornerRadius = UDim.new(0, 16)
+
+local container = Instance.new("Frame", mainFrame)
+container.Size = UDim2.new(1, -6, 1, -6)
+container.Position = UDim2.new(0, 3, 0, 3)
+container.BackgroundColor3 = Color3.fromRGB(22, 6, 6)
+container.Active = true
+container.ClipsDescendants = true
+Instance.new("UICorner", container).CornerRadius = UDim.new(0, 10)
+
+local header = Instance.new("Frame", container)
+header.Size = UDim2.new(1, 0, 0, 42)
+header.BackgroundColor3 = Color3.fromRGB(35, 8, 8)
+
+local title = Instance.new("TextLabel", header)
+title.Size = UDim2.new(0, 150, 0, 18)
+title.Position = UDim2.new(0, 12, 0, 6)
+title.Text = "RUDES LAGGER"
+title.TextColor3 = Color3.fromRGB(255, 180, 180)
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 13
+title.BackgroundTransparency = 1
+applyGradient(title)
+
+local version = Instance.new("TextLabel", header)
+version.Size = UDim2.new(0, 80, 0, 10)
+version.Position = UDim2.new(0, 13, 0, 26)
+version.Text = "V2.0"
+version.TextColor3 = Color3.fromRGB(150, 70, 70)
+version.Font = Enum.Font.Gotham
+version.TextSize = 9
+version.BackgroundTransparency = 1
+applyGradient(version)
+
+local toggleButton = Instance.new("TextButton", container)
+toggleButton.Size = UDim2.new(0, 50, 0, 22)
+toggleButton.Position = UDim2.new(0.5, -25, 0, 60)
+toggleButton.BackgroundColor3 = Color3.fromRGB(35, 10, 10)
+toggleButton.Text = ""
+local toggleStroke = Instance.new("UIStroke", toggleButton)
+toggleStroke.Color = Color3.fromRGB(140, 40, 40)
+local toggleKnob = Instance.new("Frame", toggleButton)
+toggleKnob.Size = UDim2.new(0, 16, 0, 16)
+toggleKnob.Position = UDim2.new(0, 3, 0.5, -8)
+toggleKnob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", toggleKnob).CornerRadius = UDim.new(1, 0)
+
+local keybindLabel = Instance.new("TextLabel", container)
+keybindLabel.Size = UDim2.new(0, 90, 0, 20)
+keybindLabel.Position = UDim2.new(0, 10, 0, 100)
+keybindLabel.Text = "KEYBIND"
+keybindLabel.TextColor3 = Color3.fromRGB(150, 70, 70)
+keybindLabel.Font = Enum.Font.GothamBold
+keybindLabel.TextSize = 10
+keybindLabel.BackgroundTransparency = 1
+
+local keybindButton = Instance.new("TextButton", container)
+keybindButton.Size = UDim2.new(0, 38, 0, 20)
+keybindButton.Position = UDim2.new(1, -48, 0, 100)
+keybindButton.BackgroundColor3 = Color3.fromRGB(70, 18, 18)
+keybindButton.Text = "P"
+keybindButton.TextColor3 = Color3.fromRGB(255, 180, 180)
+applyStroke(keybindButton, 3, 1)
+
+print("RUDES LAGGER V2.0 loaded | Red Theme | Lite Mode")
